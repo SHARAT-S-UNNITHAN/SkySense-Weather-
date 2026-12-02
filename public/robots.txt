@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://skysense.app/sitemap.xml
+Sitemap: https://sharat-s-unnithan.github.io/SkySense-Weather-/sitemap.xml

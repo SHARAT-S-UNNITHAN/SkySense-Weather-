@@ -1,8 +1,15 @@
 /* SkySense service worker — a small, dependency-free offline shell. */
-const VERSION = 'skysense-v2'
+const VERSION = 'skysense-v3'
 const SHELL_CACHE = `${VERSION}-shell`
 const ASSET_CACHE = `${VERSION}-assets`
-const SHELL_ROUTES = ['/', '/index.html', '/manifest.webmanifest', '/favicon.svg']
+// Works from the root domain or a GitHub Pages project path.
+const BASE = new URL(self.registration.scope).pathname
+const SHELL_ROUTES = [
+  BASE,
+  `${BASE}index.html`,
+  `${BASE}manifest.webmanifest`,
+  `${BASE}favicon.svg`,
+]
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -48,10 +55,10 @@ self.addEventListener('fetch', (event) => {
       fetch(request)
         .then((response) => {
           const copy = response.clone()
-          caches.open(SHELL_CACHE).then((cache) => cache.put('/index.html', copy))
+          caches.open(SHELL_CACHE).then((cache) => cache.put(`${BASE}index.html`, copy))
           return response
         })
-        .catch(async () => (await caches.match('/index.html')) || (await caches.match('/')) || Response.error()),
+        .catch(async () => (await caches.match(`${BASE}index.html`)) || (await caches.match(BASE)) || Response.error()),
     )
     return
   }

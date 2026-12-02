@@ -438,11 +438,26 @@ Preset: **Vite** · Build: `npm run build` · Output: `dist`
 
 Build: `npm run build` · Publish: `dist` · Add an SPA rewrite to `/index.html` if you add client-side routes.
 
+### GitHub Pages
+
+This repository includes `.github/workflows/deploy.yml`, which builds the app with the correct project path and deploys it to GitHub Pages.
+
+1. Remove any manually uploaded `dist/` folder from the repository — it is generated output and can become stale.
+2. In **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+3. Push to `main` (or run the workflow manually).
+4. Your site will be published at:
+
+```text
+https://sharat-s-unnithan.github.io/SkySense-Weather-/
+```
+
+The workflow runs `npm run build -- --base=/SkySense-Weather-/`, so assets, the manifest and the service worker resolve correctly under the project path.
+
 ### Static hosting
 
-Upload `dist/` and configure `/index.html` as the fallback document. Serve over HTTPS — geolocation and service workers require a secure context (localhost is exempt).
+Upload the contents of `dist/` and configure `index.html` as the fallback document. Serve over HTTPS — geolocation and service workers require a secure context (localhost is exempt).
 
-Before publishing, update the canonical and Open Graph URLs in `index.html` from `https://skysense.app/` to your domain.
+If you host on a custom domain, change `base` in the Pages workflow and update the canonical/Open Graph URLs in `index.html`.
 
 ---
 
