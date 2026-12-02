@@ -18,12 +18,14 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
+      # This repository uses Git's SHA-256 object format. actions/checkout
+      # runs a plain `git init`, which defaults to SHA-1 and fails against a
+      # SHA-256 remote with "mismatched algorithms: client sha1; server sha256".
+      - name: Use the repository's SHA-256 object format
+        run: git config --global init.defaultObjectFormat sha256
+
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          # Clone by ref instead of fetching a bare commit SHA.
-          # Some repositories fail with "couldn't find remote ref <sha>".
-          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
