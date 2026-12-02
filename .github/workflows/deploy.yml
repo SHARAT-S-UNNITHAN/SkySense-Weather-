@@ -20,6 +20,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          # Clone by ref instead of fetching a bare commit SHA.
+          # Some repositories fail with "couldn't find remote ref <sha>".
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
